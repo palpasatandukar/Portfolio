@@ -1,0 +1,558 @@
+!<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Palpasa - Aspiring Digital Marketer & Web Developer</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --red-deep: #f1abbf;
+    --red-main: #efb7d5;
+    --red-bright: #f8a8c4;
+    --cream: #FFF5EC;
+    --ink: #1A1414;
+    --muted: rgba(255,245,236,0.72);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--ink);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  .display { font-family: 'Sora', sans-serif; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  .hero-bg {
+    background:
+      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08), transparent 40%),
+      linear-gradient(135deg, var(--red-bright) 0%, var(--red-main) 45%, var(--red-deep) 100%);
+  }
+
+  nav {
+    transition: background 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  nav.scrolled {
+    background: rgba(26,20,20,0.85);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.06);
+  }
+
+  .btn-primary {
+    background: var(--cream);
+    color: var(--red-deep);
+  }
+
+  .btn-primary:hover { background: #fff; transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1.5px solid rgba(255,245,236,0.5);
+    color: var(--cream);
+  }
+
+  .btn-outline:hover {
+    background: rgba(255,245,236,0.1);
+    border-color: var(--cream);
+  }
+
+  .btn-primary, .btn-outline {
+    transition: all 0.2s ease;
+  }
+
+  .code-card {
+    background: #15110F;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6);
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 3px;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .project-card {
+    background: #221A19;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(239,68,68,0.5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #code-card-float {
+      animation: none !important;
+    }
+  }
+
+  @keyframes floaty {
+    0%, 100% {
+      transform: translateY(0px) rotate(-2deg);
+    }
+
+    50% {
+      transform: translateY(-14px) rotate(-1deg);
+    }
+  }
+
+  #code-card-float {
+    animation: floaty 6s ease-in-out infinite;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav id="nav" class="fixed top-0 inset-x-0 z-50 px-6 md:px-12 py-5 flex items-center justify-between">
+  <a href="#" class="display font-extrabold text-lg tracking-tight" style="color: var(--cream)">
+    Palpasa<span style="color: var(--red-bright)">.</span>
+  </a>
+
+  <div class="hidden md:flex items-center gap-8 text-sm font-medium" style="color: var(--muted)">
+  <a href="#home" class="hover:text-white transition-colors">Home</a>
+  <a href="#about" class="hover:text-white transition-colors">About</a>
+  <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+  <a href="#literature" class="hover:text-white transition-colors">Literature</a>
+  <a href="#certificates" class="hover:text-white transition-colors">Certificates</a>
+  <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+  <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+</div>
+
+  <a href="#contact" class="btn-primary text-sm font-semibold px-5 py-2.5 rounded-full">
+    Contact Me
+  </a>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero-bg relative w-full min-h-screen flex items-center px-6 md:px-12 pt-28 pb-16">
+  <div class="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center">
+
+    <div>
+      <p class="mono text-sm mb-4 tracking-wide" style="color: rgba(255,245,236,0.85)">
+        $ whoami
+      </p>
+
+      <h1 class="display font-extrabold leading-[1.05] text-4xl sm:text-5xl md:text-6xl" style="color: var(--cream)">
+        Hi, I'm Palpasa —<br/>Aspiring Digital Marketer & Web Developer<br/><span class="text-2xl sm:text-3xl md:text-4xl">Writer & Literature Enthusiast</span>
+      </h1>
+
+      <p class="mt-6 text-base md:text-lg max-w-md" style="color: rgba(255,245,236,0.85)">
+        I'm learning to build webpages using HTML-CSS, Bootstrap, Tailwind CSS, Wordpress.
+        I'm also learning Digital Marketing.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#projects" class="btn-primary font-semibold px-6 py-3 rounded-full">
+          View My Work
+        </a>
+
+        <a href="#contact" class="btn-outline font-semibold px-6 py-3 rounded-full">
+          Contact Me
+        </a>
+      </div>
+    </div>
+
+    <div class="relative hidden md:block">
+      <div id="code-card-float" class="code-card p-5 mx-auto max-w-sm">
+
+        <div class="flex items-center gap-2 pb-3 mb-3 border-b border-white/10">
+          <span class="dot" style="background:#FF5F56"></span>
+          <span class="dot" style="background:#FFBD2E"></span>
+          <span class="dot" style="background:#27C93F"></span>
+
+          <span class="mono text-xs ml-2" style="color: rgba(255,255,255,0.4)">
+            profile.tsx
+          </span>
+        </div>
+
+        <pre class="mono text-xs leading-relaxed" style="color: #E8E3DC;"><span style="color:#F97583">const</span> <span style="color:#79B8FF">dev</span> = {
+  name: <span style="color:#9ECBFF">"Palpasa Tandukar"</span>,
+  role: <span style="color:#9ECBFF">"Aspiring Digital Marketer & Web Developer"</span>,
+  stack: [<span style="color:#9ECBFF">"HTML-CSS"</span>, <span style="color:#9ECBFF">"Tailwind"</span>,
+          <span style="color:#9ECBFF">"Wordpress"</span>],
+  focus: <span style="color:#9ECBFF">"Coding + Digital Marketing"</span>,
+  literature: <span style="color:#9ECBFF">"Writing + Literary Analysis"</span>,
+};</pre>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="px-6 md:px-12 py-24" style="background: var(--ink)">
+  <div class="max-w-4xl mx-auto reveal">
+
+    <p class="mono text-xs mb-3" style="color: var(--red-bright)">
+      /about
+    </p>
+
+    <h2 class="display font-bold text-2xl md:text-3xl mb-4" style="color: var(--cream)">
+      A bit about me
+    </h2>
+
+    <p class="text-base md:text-lg leading-relaxed" style="color: var(--muted)">
+      I'm a BSc.CSIT student who enjoys learning coding and the idea of building softwares and webpages —
+      interfaces that feel fast and considered, backed by code that's easy to extend.
+      Lately I've been pulled toward Digital Marketing and the idea of social media marketing and website development.
+      I've completed my Digital Marketing course from Tech Axis. Alongside technology and marketing, I have a strong interest in English literature, creative writing, poetry, literary analysis, and the art of storytelling.
+    </p>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="px-6 md:px-12 py-24" style="background: #15100F">
+  <div class="max-w-4xl mx-auto">
+
+    <p class="mono text-xs mb-3" style="color: var(--red-bright)">
+      /skills
+    </p>
+
+    <h2 class="display font-bold text-2xl md:text-3xl mb-8" style="color: var(--cream)">
+      Skills
+    </h2>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4" id="skills-grid">
+
+      <!-- Digital Marketing -->
+      <div class="reveal project-card rounded-xl p-4 text-center mono text-sm">
+        Social Media Marketing
+      </div>
+
+      <div class="reveal project-card rounded-xl p-4 text-center mono text-sm">
+        Content Strategy
+      </div>
+
+      <div class="reveal project-card rounded-xl p-4 text-center mono text-sm">
+        Digital Marketing
+      </div>
+
+      <!-- Literature & Writing -->
+      <div class="reveal project-card rounded-xl p-4 text-center mono text-sm">
+        Creative Writing
+      </div>
+
+      <div class="reveal project-card rounded-xl p-4 text-center mono text-sm">
+        Literary Analysis
+      </div>
+
+      <div class="reveal project-card rounded-xl p-4 text-center mono text-sm">
+        Poetry
+      </div>
+
+      <div class="reveal project-card rounded-xl p-4 text-center mono text-sm">
+        Proofreading & Editing
+      </div>
+
+      <!-- Web Development -->
+      <div class="reveal project-card rounded-xl p-4 text-center mono text-sm">
+        Bootstrap
+      </div>
+
+      <div class="reveal project-card rounded-xl p-4 text-center mono text-sm">
+        Wordpress
+      </div>
+
+      <div class="reveal project-card rounded-xl p-4 text-center mono text-sm">
+        Tailwind CSS
+      </div>
+
+      <div class="reveal project-card rounded-xl p-4 text-center mono text-sm">
+        HTML-CSS
+      </div>
+
+      <div class="reveal project-card rounded-xl p-4 text-center mono text-sm">
+        JavaScript(Learning)
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- LITERATURE -->
+<section id="literature" class="px-6 md:px-12 py-24" style="background: #15100F">
+  <div class="max-w-4xl mx-auto">
+    <p class="mono text-xs mb-3" style="color: var(--red-bright)">/literature</p>
+
+    <h2 class="display font-bold text-2xl md:text-3xl mb-4" style="color: var(--cream)">
+      Literature & Writing
+    </h2>
+
+    <p class="text-base md:text-lg leading-relaxed mb-8" style="color: var(--muted)">
+      Words have always been more than just a way to communicate for me — they are a way
+      to explore ideas, emotions, people, and stories. I enjoy reading and writing,
+      especially when language can turn an ordinary thought into something meaningful.
+    </p>
+
+    <div class="grid sm:grid-cols-2 gap-5">
+      <div class="reveal project-card rounded-xl p-6">
+        <p class="mono text-xs mb-3" style="color: var(--red-bright)">WRITING</p>
+        <h3 class="display font-semibold mb-2" style="color: var(--cream)">Creative Writing</h3>
+        <p class="text-sm" style="color: var(--muted)">
+          Short stories, personal pieces, imaginative writing, and storytelling focused
+          on voice, emotion, character, and atmosphere.
+        </p>
+      </div>
+
+      <div class="reveal project-card rounded-xl p-6">
+        <p class="mono text-xs mb-3" style="color: var(--red-bright)">LITERATURE</p>
+        <h3 class="display font-semibold mb-2" style="color: var(--cream)">Literary Analysis</h3>
+        <p class="text-sm" style="color: var(--muted)">
+          Exploring themes, symbolism, characterization, language, tone, and the deeper
+          meaning behind literary works.
+        </p>
+      </div>
+
+      <div class="reveal project-card rounded-xl p-6">
+        <p class="mono text-xs mb-3" style="color: var(--red-bright)">POETRY</p>
+        <h3 class="display font-semibold mb-2" style="color: var(--cream)">Poetry</h3>
+        <p class="text-sm" style="color: var(--muted)">
+          A love for poetic language, imagery, rhythm, emotion, and finding beauty in
+          small moments.
+        </p>
+      </div>
+
+      <div class="reveal project-card rounded-xl p-6">
+        <p class="mono text-xs mb-3" style="color: var(--red-bright)">EDITING</p>
+        <h3 class="display font-semibold mb-2" style="color: var(--cream)">Proofreading & Editing</h3>
+        <p class="text-sm" style="color: var(--muted)">
+          Careful editing for grammar, punctuation, clarity, sentence structure,
+          consistency, and overall readability.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates" class="px-6 md:px-12 py-24" style="background: var(--ink)">
+  <div class="max-w-4xl mx-auto">
+
+    <p class="mono text-xs mb-3" style="color: var(--red-bright)">
+      /certificates
+    </p>
+
+    <h2 class="display font-bold text-2xl md:text-3xl mb-8" style="color: var(--cream)">
+      Certificates
+    </h2>
+
+    <div class="grid sm:grid-cols-2 gap-5">
+
+      <!-- Certificate 1 -->
+      <a href="Techaxis.jpeg"
+         target="_blank"
+         class="reveal project-card rounded-xl p-6 block">
+
+        <div class="flex items-start justify-between gap-4">
+
+          <div>
+            <p class="mono text-xs mb-3" style="color: var(--red-bright)">
+              DIGITAL MARKETING
+            </p>
+
+            <h3 class="display font-semibold mb-2" style="color: var(--cream)">
+              Digital Marketing Course
+            </h3>
+
+            <p class="text-sm mb-3" style="color: var(--muted)">
+              Tech Axis
+            </p>
+
+            <p class="text-xs" style="color: rgba(255,245,236,0.5)">
+              Click to view certificate
+            </p>
+          </div>
+
+          <span class="text-2xl">📜</span>
+
+        </div>
+      </a>
+
+
+      <!-- Certificate 2 -->
+      <a href="Locus.jpeg"
+         target="_blank"
+         class="reveal project-card rounded-xl p-6 block">
+
+        <div class="flex items-start justify-between gap-4">
+
+          <div>
+            <p class="mono text-xs mb-3" style="color: var(--red-bright)">
+              Locus
+            </p>
+
+            <h3 class="display font-semibold mb-2" style="color: var(--cream)">
+              SOFTWARE FELLOWSHIP
+            </h3>
+
+            <p class="text-sm mb-3" style="color: var(--muted)">
+              Locus, Pulchowk Campus
+            </p>
+
+            <p class="text-xs" style="color: rgba(255,245,236,0.5)">
+              Click to view certificate
+            </p>
+          </div>
+
+          <span class="text-2xl">📜</span>
+
+        </div>
+      </a>
+
+
+      
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="px-6 md:px-12 py-24" style="background: var(--ink)">
+  <div class="max-w-4xl mx-auto">
+
+    <p class="mono text-xs mb-3" style="color: var(--red-bright)">
+      /projects
+    </p>
+
+    <h2 class="display font-bold text-2xl md:text-3xl mb-8" style="color: var(--cream)">
+      Selected work
+    </h2>
+
+    <div class="grid sm:grid-cols-2 gap-5">
+
+      <a href="petals.pdf" class="reveal project-card rounded-xl p-6 block">
+        <h3 class="display font-semibold mb-2" style="color: var(--cream)">
+          Petals & Pages — Digital Marketing Campaign
+        </h3>
+
+        <p class="text-sm" style="color: var(--muted)">
+          Detailed digital marketing strategy for a fictional café-bookstore brand.
+        </p>
+      </a>
+
+      <a href="#" class="reveal project-card rounded-xl p-6 block">
+        <h3 class="display font-semibold mb-2" style="color: var(--cream)">
+          Portfolio Site
+        </h3>
+
+        <p class="text-sm" style="color: var(--muted)">
+          This site — HTML, Tailwind CSS, and GSAP animations.
+        </p>
+      </a>
+
+      <a href="English_Proofreading_Sample.pdf" target="_blank" class="reveal project-card rounded-xl p-6 block">
+        <h3 class="display font-semibold mb-2" style="color: var(--cream)">
+          English Proofreading & Editing Sample
+        </h3>
+
+        <p class="text-sm" style="color: var(--muted)">
+          A before-and-after sample demonstrating grammar, punctuation, word choice,
+          sentence structure, and clarity improvements.
+        </p>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="px-6 md:px-12 py-28 hero-bg text-center">
+  <div class="max-w-2xl mx-auto reveal">
+
+    <h2 class="display font-extrabold text-3xl md:text-4xl mb-4" style="color: var(--cream)">
+      Let's build something.
+    </h2>
+
+    <p class="mb-8" style="color: rgba(255,245,236,0.85)">
+      Open to internships and collabs.
+    </p>
+
+    <a href="tandukarpalpasa@gmail.com" class="btn-primary font-semibold px-7 py-3 rounded-full inline-block">
+      Contact Me
+    </a>
+
+    <a href="https://www.instagram.com/hiiii_iam_pt4/" class="btn-primary font-semibold px-7 py-3 rounded-full inline-block">
+      Instagram
+    </a>
+
+    <a href="https://www.linkedin.com/in/palpasa-pt-369471394/" class="btn-primary font-semibold px-7 py-3 rounded-full inline-block">
+      LinkedIn
+    </a>
+
+    <a href="https://github.com/palpasatandukar" class="btn-primary font-semibold px-7 py-3 rounded-full inline-block">
+      GitHub
+    </a>
+
+  </div>
+</section>
+
+<footer class="text-center py-8 mono text-xs" style="background: var(--ink); color: rgba(255,245,236,0.4)">
+  © 2026 Palpasa — Built with HTML, Tailwind CSS & GSAP
+</footer>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Nav background on scroll
+  const nav = document.getElementById('nav');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // Scroll reveals
+  if (!reduceMotion) {
+    gsap.utils.toArray('.reveal').forEach((el, i) => {
+      gsap.to(el, {
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        ease: 'power2.out',
+        delay: (i % 6) * 0.05,
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%'
+        }
+      });
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => {
+      el.style.opacity = 1;
+      el.style.transform = 'none';
+    });
+  }
+</script>
+
+</body>
+</html>
